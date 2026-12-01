@@ -86,11 +86,7 @@ function parseTokens(raw){
   ).filter(t=>t.length>=2||D.some(d=>d[0].toLowerCase()===t));
 }
 function matchSmart(nm,rawLow,tokens){
-  if(hasCJK(nm)?nm.length>=2:nm.length>=4){
-    if(hasCJK(nm)){if(rawLow.includes(nm))return true}
-    else{if(new RegExp('(^|[^a-z0-9])'+reEsc(nm)+'([^a-z0-9]|$)').test(rawLow))return true}
-  }
-  return tokens.some(t=>nm.includes(t));
+  return tokens.some(t=>nm===t);
 }
 function parseLines(raw){
   return raw.split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map(line=>{
