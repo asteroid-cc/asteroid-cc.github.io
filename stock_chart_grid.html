@@ -27,6 +27,15 @@
     padding: 4px;
     margin-bottom: 1px;
   }
+  .input-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .ticker-box {
+    flex: 1;
+    min-width: 0;
+  }
   label {
     display: block;
     font-size: 0.8rem;
@@ -50,6 +59,137 @@
     outline: 2px solid #4a90d9;
     outline-offset: 1px;
   }
+  .button-column {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 0 0 auto;
+  }
+  .button-row {
+    display: flex;
+    gap: 3px;
+  }
+  .action-button {
+    appearance: none;
+    border: 1px solid #38434e;
+    background: #0d1116;
+    color: #aeb8c2;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 5px 7px;
+    border-radius: 3px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .action-button:hover:not(:disabled) {
+    background: #1c242b;
+    color: #fff;
+  }
+  .action-button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+  }
+  .action-button.primary {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #fff;
+  }
+  .action-button.primary:hover:not(:disabled) {
+    background: #1d4ed8;
+  }
+  .action-button.danger:hover:not(:disabled) {
+    background: #7f1d1d;
+    border-color: #b91c1c;
+    color: #fff;
+  }
+  .share-button.copied {
+    background: #15803d;
+    border-color: #15803d;
+    color: #fff;
+  }
+  .templates-panel {
+    margin-top: 3px;
+    border-top: 1px solid #2a333c;
+    padding-top: 3px;
+  }
+  .templates-header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 3px;
+  }
+  .templates-title {
+    font-size: 0.75rem;
+    color: #aeb8c2;
+    flex: 1;
+    min-width: 0;
+  }
+  .template-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 3px;
+  }
+  .template-item {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    background: #0d1116;
+    border: 1px solid #2a333c;
+    border-radius: 3px;
+    padding: 3px;
+    min-width: 0;
+  }
+  .template-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.72rem;
+    color: #e6e6e6;
+    background: transparent;
+    border: none;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+  }
+  .template-name:disabled {
+    color: #6b7680;
+    cursor: not-allowed;
+  }
+  .template-count {
+    color: #8a95a0;
+    font-size: 0.65rem;
+    white-space: nowrap;
+  }
+  .mini-button {
+    appearance: none;
+    border: 1px solid #38434e;
+    background: #171d23;
+    color: #aeb8c2;
+    font-size: 0.65rem;
+    font-weight: 600;
+    line-height: 1;
+    padding: 4px 5px;
+    border-radius: 3px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .mini-button:hover:not(:disabled) {
+    background: #1c242b;
+    color: #fff;
+  }
+  .mini-button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+  }
+  .mini-button.save {
+    color: #93c5fd;
+  }
+  .mini-button.rename {
+    color: #fbbf24;
+  }
   .hint {
     margin-top: 3px;
     font-size: 0.75rem;
@@ -68,11 +208,43 @@
     overflow: hidden;
     min-width: 0;
   }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 4px;
+  }
   .card h2 {
-    margin: 0 0 2px;
+    margin: 0;
     font-size: 0.85rem;
     color: #fff;
-    padding: 2px 4px;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tf-button {
+    appearance: none;
+    border: 1px solid #38434e;
+    background: #0d1116;
+    color: #aeb8c2;
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1;
+    padding: 4px 5px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .tf-button:hover {
+    background: #1c242b;
+    color: #fff;
+  }
+  .tf-button.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #fff;
   }
   .card img {
     display: block;
@@ -88,14 +260,47 @@
     border: 1px solid #2a333c;
     border-radius: 0;
   }
+  @media (max-width: 640px) {
+    .input-row {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .button-column {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .template-list {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
 </head>
 <body>
 <div class="container">
   <div class="input-panel">
-    <label for="tickers">Enter one stock ticker per line</label>
-    <textarea id="tickers" placeholder="NVDA\nAAPL\nMSFT" spellcheck="false"></textarea>
-    <div class="hint">Images update automatically as you type. Blank lines and duplicate tickers are ignored.</div>
+    <div class="input-row">
+      <div class="ticker-box">
+        <label for="tickers">Enter one stock ticker per line</label>
+        <textarea id="tickers" placeholder="NVDA\nAAPL\nMSFT" spellcheck="false"></textarea>
+        <div class="hint">Images update automatically. Use D, W, or M beside each symbol to switch timeframes. Templates are saved in this browser.</div>
+      </div>
+
+      <div class="button-column">
+        <button id="shareButton" class="action-button" type="button" title="Copy a link that opens this ticker list">Copy link</button>
+        <div class="button-row">
+          <button id="addSlotButton" class="action-button primary" type="button" title="Add another saved-template slot">+ Slot</button>
+          <button id="removeSlotButton" class="action-button danger" type="button" title="Remove the last saved-template slot">- Slot</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="templates-panel">
+      <div class="templates-header">
+        <div class="templates-title">Saved templates</div>
+      </div>
+      <div id="templateButtons" class="template-list"></div>
+    </div>
   </div>
 
   <div id="grid" class="grid"></div>
@@ -104,11 +309,27 @@
 <script>
   const input = document.getElementById("tickers");
   const grid = document.getElementById("grid");
+  const shareButton = document.getElementById("shareButton");
+  const templateButtons = document.getElementById("templateButtons");
+  const addSlotButton = document.getElementById("addSlotButton");
+  const removeSlotButton = document.getElementById("removeSlotButton");
 
-  function buildChartUrl(ticker) {
+  const STORAGE_KEY = "stockChartGridTemplates";
+  const SLOT_COUNT_KEY = "stockChartGridSlotCount";
+  const MIN_SLOTS = 1;
+  const MAX_SLOTS = 12;
+
+  const timeframes = [
+    { code: "d", label: "D", name: "Daily" },
+    { code: "w", label: "W", name: "Weekly" },
+    { code: "m", label: "M", name: "Monthly" }
+  ];
+
+  function buildChartUrl(ticker, timeframe) {
     const encodedTicker = encodeURIComponent(ticker);
     return "https://charts2-node.finviz.com/chart.ashx?cs=&t=" + encodedTicker +
-      "&tf=d&s=linear&ct=candle_stick" +
+      "&tf=" + timeframe +
+      "&s=linear&ct=candle_stick" +
       "&o[0][ot]=ema&o[0][op]=21&o[0][oc]=F70909C6" +
       "&o[1][ot]=ema&o[1][op]=50&o[1][oc]=F7AF09C6" +
       "&o[2][ot]=patterns&o[2][op]=&o[2][oc]=000" +
@@ -122,12 +343,164 @@
       "&o[10][ot]=sma&o[10][op]=10&o[10][oc]=F799A9C6";
   }
 
-  function renderCharts() {
-    const tickers = input.value
+  function getTickerList() {
+    return input.value
       .split(/\r?\n/)
       .map(t => t.trim().toUpperCase())
       .filter(Boolean);
+  }
 
+  function loadTemplates() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function saveTemplates(templates) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(templates));
+    } catch (error) {
+      console.warn("Unable to save templates:", error);
+    }
+  }
+
+  function getSlotCount() {
+    const stored = Number(localStorage.getItem(SLOT_COUNT_KEY));
+    if (!Number.isInteger(stored) || stored < MIN_SLOTS) return MIN_SLOTS;
+    return Math.min(stored, MAX_SLOTS);
+  }
+
+  function setSlotCount(count) {
+    const limited = Math.min(Math.max(count, MIN_SLOTS), MAX_SLOTS);
+    localStorage.setItem(SLOT_COUNT_KEY, String(limited));
+    renderTemplateButtons();
+  }
+
+  function buildShareUrl() {
+    const tickers = getTickerList();
+    const url = new URL(window.location.href);
+    url.search = "";
+
+    if (tickers.length > 0) {
+      url.searchParams.set("tickers", tickers.join(","));
+    }
+
+    return url.toString();
+  }
+
+  async function copyShareLink() {
+    const link = buildShareUrl();
+
+    try {
+      await navigator.clipboard.writeText(link);
+    } catch (error) {
+      const helper = document.createElement("textarea");
+      helper.value = link;
+      helper.setAttribute("readonly", "");
+      helper.style.position = "fixed";
+      helper.style.left = "-9999px";
+      document.body.appendChild(helper);
+      helper.select();
+      document.execCommand("copy");
+      document.body.removeChild(helper);
+    }
+
+    const originalText = shareButton.textContent;
+    shareButton.textContent = "Copied";
+    shareButton.classList.add("copied");
+
+    setTimeout(() => {
+      shareButton.textContent = originalText;
+      shareButton.classList.remove("copied");
+    }, 1500);
+  }
+
+  function promptForName(slot, currentName) {
+    const proposed = prompt("Rename template " + slot + ":", currentName || ("Template " + slot));
+    if (proposed === null) return null;
+    const trimmed = proposed.trim();
+    return trimmed || ("Template " + slot);
+  }
+
+  function renderTemplateButtons() {
+    const slotCount = getSlotCount();
+    const templates = loadTemplates();
+    templateButtons.innerHTML = "";
+
+    for (let i = 1; i <= slotCount; i++) {
+      const slot = String(i);
+      const template = templates[slot] || { name: "Template " + i, tickers: [] };
+      const hasSavedTickers = Array.isArray(template.tickers) && template.tickers.length > 0;
+
+      const item = document.createElement("div");
+      item.className = "template-item";
+
+      const loadButton = document.createElement("button");
+      loadButton.type = "button";
+      loadButton.className = "template-name";
+      loadButton.textContent = template.name;
+      loadButton.title = hasSavedTickers
+        ? "Load " + template.name + ": " + template.tickers.join(", ")
+        : template.name + " is empty";
+      loadButton.disabled = !hasSavedTickers;
+      loadButton.addEventListener("click", () => {
+        input.value = template.tickers.join("\n");
+        renderCharts();
+      });
+
+      const count = document.createElement("span");
+      count.className = "template-count";
+      count.textContent = hasSavedTickers ? String(template.tickers.length) : "0";
+
+      const saveButton = document.createElement("button");
+      saveButton.type = "button";
+      saveButton.className = "mini-button save";
+      saveButton.textContent = "Save";
+      saveButton.title = "Save the current ticker list to " + template.name;
+      saveButton.addEventListener("click", () => {
+        const current = loadTemplates();
+        const existing = current[slot] || {};
+        current[slot] = {
+          name: existing.name || ("Template " + i),
+          tickers: getTickerList()
+        };
+        saveTemplates(current);
+        renderTemplateButtons();
+      });
+
+      const renameButton = document.createElement("button");
+      renameButton.type = "button";
+      renameButton.className = "mini-button rename";
+      renameButton.textContent = "Rename";
+      renameButton.title = "Rename " + template.name;
+      renameButton.addEventListener("click", () => {
+        const newName = promptForName(i, template.name);
+        if (newName === null) return;
+
+        const current = loadTemplates();
+        const existing = current[slot] || { tickers: [] };
+        current[slot] = {
+          name: newName,
+          tickers: Array.isArray(existing.tickers) ? existing.tickers : []
+        };
+        saveTemplates(current);
+        renderTemplateButtons();
+      });
+
+      item.appendChild(loadButton);
+      item.appendChild(count);
+      item.appendChild(saveButton);
+      item.appendChild(renameButton);
+      templateButtons.appendChild(item);
+    }
+  }
+
+  function renderCharts() {
+    const tickers = getTickerList();
     const unique = [...new Set(tickers)];
     grid.innerHTML = "";
 
@@ -143,21 +516,61 @@
       const card = document.createElement("div");
       card.className = "card";
 
+      const header = document.createElement("div");
+      header.className = "card-header";
+
       const title = document.createElement("h2");
       title.textContent = ticker;
 
       const img = document.createElement("img");
-      img.src = buildChartUrl(ticker);
+      img.src = buildChartUrl(ticker, "d");
       img.alt = ticker + " daily candlestick chart";
       img.loading = "lazy";
 
-      card.appendChild(title);
+      timeframes.forEach(({ code, label, name }) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "tf-button" + (code === "d" ? " active" : "");
+        button.textContent = label;
+        button.title = "Show " + name.toLowerCase() + " chart";
+        button.setAttribute("aria-label", ticker + " " + name.toLowerCase() + " chart");
+        button.addEventListener("click", () => {
+          header.querySelectorAll(".tf-button").forEach(btn => btn.classList.remove("active"));
+          button.classList.add("active");
+          img.src = buildChartUrl(ticker, code);
+          img.alt = ticker + " " + name.toLowerCase() + " candlestick chart";
+        });
+        header.appendChild(button);
+      });
+
+      header.prepend(title);
+      card.appendChild(header);
       card.appendChild(img);
       grid.appendChild(card);
     });
   }
 
+  function loadInitialTickers() {
+    const params = new URLSearchParams(window.location.search);
+    const shared = params.get("tickers");
+
+    if (shared) {
+      input.value = shared
+        .split(",")
+        .map(t => t.trim().toUpperCase())
+        .filter(Boolean)
+        .join("\n");
+    }
+  }
+
+  shareButton.addEventListener("click", copyShareLink);
   input.addEventListener("input", renderCharts);
+
+  addSlotButton.addEventListener("click", () => setSlotCount(getSlotCount() + 1));
+  removeSlotButton.addEventListener("click", () => setSlotCount(getSlotCount() - 1));
+
+  loadInitialTickers();
+  renderTemplateButtons();
   renderCharts();
 </script>
 </body>
