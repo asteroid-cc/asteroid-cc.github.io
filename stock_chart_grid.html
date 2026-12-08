@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Chart Grid</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #101418;
+    color: #e6e6e6;
+  }
+  .container {
+    width: 100%;
+    max-width: none;
+    padding: 1px;
+  }
+  .input-panel {
+    background: #171d23;
+    border: none;
+    border-radius: 0;
+    padding: 4px;
+    margin-bottom: 1px;
+  }
+  label {
+    display: block;
+    font-size: 0.8rem;
+    margin-bottom: 3px;
+    color: #aeb8c2;
+  }
+  textarea {
+    width: 100%;
+    min-height: 64px;
+    resize: vertical;
+    padding: 6px;
+    border-radius: 0;
+    border: 1px solid #2a333c;
+    background: #0d1116;
+    color: #e6e6e6;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  textarea:focus {
+    outline: 2px solid #4a90d9;
+    outline-offset: 1px;
+  }
+  .hint {
+    margin-top: 3px;
+    font-size: 0.75rem;
+    color: #8a95a0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+    gap: 1px;
+  }
+  .card {
+    background: #171d23;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    overflow: hidden;
+    min-width: 0;
+  }
+  .card h2 {
+    margin: 0 0 2px;
+    font-size: 0.85rem;
+    color: #fff;
+    padding: 2px 4px;
+  }
+  .card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+    background: #0d1116;
+  }
+  .empty {
+    padding: 24px 12px;
+    text-align: center;
+    color: #8a95a0;
+    border: 1px solid #2a333c;
+    border-radius: 0;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="input-panel">
+    <label for="tickers">Enter one stock ticker per line</label>
+    <textarea id="tickers" placeholder="NVDA\nAAPL\nMSFT" spellcheck="false"></textarea>
+    <div class="hint">Images update automatically as you type. Blank lines and duplicate tickers are ignored.</div>
+  </div>
+
+  <div id="grid" class="grid"></div>
+</div>
+
+<script>
+  const input = document.getElementById("tickers");
+  const grid = document.getElementById("grid");
+
+  function buildChartUrl(ticker) {
+    const encodedTicker = encodeURIComponent(ticker);
+    return "https://charts2-node.finviz.com/chart.ashx?cs=&t=" + encodedTicker +
+      "&tf=d&s=linear&ct=candle_stick" +
+      "&o[0][ot]=ema&o[0][op]=21&o[0][oc]=F70909C6" +
+      "&o[1][ot]=ema&o[1][op]=50&o[1][oc]=F7AF09C6" +
+      "&o[2][ot]=patterns&o[2][op]=&o[2][oc]=000" +
+      "&o[3][ot]=ema&o[3][op]=100&o[3][oc]=10F709C6" +
+      "&o[4][ot]=ema&o[4][op]=200&o[4][oc]=E823C5C6" +
+      "&o[5][ot]=sma&o[5][op]=20&o[5][oc]=F70909C6" +
+      "&o[6][ot]=sma&o[6][op]=50&o[6][oc]=F7AF09C6" +
+      "&o[7][ot]=sma&o[7][op]=100&o[7][oc]=10F709C6" +
+      "&o[8][ot]=sma&o[8][op]=200&o[8][oc]=E823C5C6" +
+      "&o[9][ot]=ema&o[9][op]=10&o[9][oc]=F799A9C6" +
+      "&o[10][ot]=sma&o[10][op]=10&o[10][oc]=F799A9C6";
+  }
+
+  function renderCharts() {
+    const tickers = input.value
+      .split(/\r?\n/)
+      .map(t => t.trim().toUpperCase())
+      .filter(Boolean);
+
+    const unique = [...new Set(tickers)];
+    grid.innerHTML = "";
+
+    if (unique.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "Enter one or more stock tickers to display charts.";
+      grid.appendChild(empty);
+      return;
+    }
+
+    unique.forEach(ticker => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const title = document.createElement("h2");
+      title.textContent = ticker;
+
+      const img = document.createElement("img");
+      img.src = buildChartUrl(ticker);
+      img.alt = ticker + " daily candlestick chart";
+      img.loading = "lazy";
+
+      card.appendChild(title);
+      card.appendChild(img);
+      grid.appendChild(card);
+    });
+  }
+
+  input.addEventListener("input", renderCharts);
+  renderCharts();
+</script>
+</body>
+</html>
