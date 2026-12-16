@@ -145,21 +145,36 @@ function parseLines(raw){
     return {tag:'',textLow:line.toLowerCase(),tokens:parseTokens(line)};
   });
 }
-function encodeState(obj){return btoa(unescape(encodeURIComponent(JSON.stringify(obj))))}
-function decodeState(str){try{return JSON.parse(decodeURIComponent(escape(atob(str))))}catch{return null}}
-document.getElementById('shareBtn').onclick=()=>{
-  const st={mq:mq.value,q:q.value,a:a.value};
+const b64u=u=>{let s='';for(let k=0;k<u.length;k++)s+=String.fromCharCode(u[k]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unb64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let k=0;k<b.length;k++)u[k]=b.charCodeAt(k);return u};
+const pipeBytes=async(u,S)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new S('deflate-raw'))).arrayBuffer());
+async function encodeState(obj){
+  const raw=new TextEncoder().encode(JSON.stringify(obj));
+  try{const z=await pipeBytes(raw,CompressionStream);if(z.length<raw.length)return 'z'+b64u(z)}catch(e){}
+  return 'p'+b64u(raw);
+}
+async function decodeState(str){
+  try{
+    if(str[0]==='z'||str[0]==='p'){
+      let u=unb64u(str.slice(1));if(str[0]==='z')u=await pipeBytes(u,DecompressionStream);
+      return JSON.parse(new TextDecoder().decode(u));
+    }
+    return JSON.parse(decodeURIComponent(escape(atob(str))));
+  }catch(e){return null}
+}
+document.getElementById('shareBtn').onclick=async()=>{
+  const st={};
+  if(mq.value)st.m=mq.value;if(q.value)st.q=q.value;if(a.value)st.a=a.value;
   if(selTags.size)st.t=[...selTags];
-  const code=encodeState(st);
-  const url=location.href.split('#')[0]+'#f='+code;
+  const url=location.href.split('#')[0]+(Object.keys(st).length?'#s='+await encodeState(st):'');
   history.replaceState(null,'',url);
-  navigator.clipboard.writeText(url).then(()=>{
-    const b=document.getElementById('shareBtn');b.textContent='Link Copied ✓';setTimeout(()=>b.textContent='Share Link',1500);
-  });
+  const b=document.getElementById('shareBtn');
+  try{await navigator.clipboard.writeText(url);b.textContent='Link Copied ✓';setTimeout(()=>b.textContent='Share Link',1500)}
+  catch(e){prompt('Copy link:',url)}
 };
-function loadFromHash(){
-  const m=location.hash.match(/f=([^&]+)/);
-  if(m){const st=decodeState(m[1]);if(st){mq.value=st.mq||'';q.value=st.q||'';a.value=st.a||'';if(Array.isArray(st.t))selTags=new Set(st.t)}}
+async function loadFromHash(){
+  const m=location.hash.match(/[#&](?:s|f)=([^&]+)/);
+  if(m){const st=await decodeState(m[1]);if(st){mq.value=st.m??st.mq??'';q.value=st.q||'';a.value=st.a||'';if(Array.isArray(st.t))selTags=new Set(st.t)}}
 }
 function renderTagBar(allTags){
   [...selTags].forEach(t=>{if(!allTags.includes(t))selTags.delete(t)});
@@ -213,4 +228,4 @@ function r(){
 }
 document.getElementById('clr').onclick=()=>{selTags.clear();mq.value='';q.value='';a.value='';history.replaceState(null,'',location.href.split('#')[0]);r()};
 q.oninput=mq.oninput=a.onchange=r;
-loadFromHash();r();</script></body></html>
+loadFromHash().then(r,r);</script></body></html>
